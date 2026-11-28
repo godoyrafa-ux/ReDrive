@@ -17,10 +17,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Configurar Flutter compatível
+      - name: Configurar Flutter 3.38.5 (Dart 3.10)
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.5'
+          flutter-version: '3.38.5'
           channel: 'stable'
 
       - name: Instalar dependências
