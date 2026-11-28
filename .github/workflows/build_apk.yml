@@ -15,7 +15,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Configurar Flutter
         uses: subosito/flutter-action@v2
@@ -25,11 +25,14 @@ jobs:
       - name: Garantir estrutura Android
         run: flutter create . --platforms=android
 
+      - name: Atualizar Gradle para 9.3.1
+        run: sed -i 's/gradle-[0-9.]*-/gradle-9.3.1-/g' android/gradle/wrapper/gradle-wrapper.properties
+
       - name: Instalar dependências
         run: flutter pub get
 
       - name: Compilar APK
-        run: flutter build apk --release
+        run: flutter build apk --release --android-skip-build-dependency-validation
 
       - name: Disponibilizar APK para download
         uses: actions/upload-artifact@v6
